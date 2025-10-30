@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.0.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.0.1"
 
   # also any inputs for the module (see below)
 }
@@ -146,10 +146,16 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.0.1 (2025-10-30)
+* PR [#2](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/2) - fix-depends-on
+
+```
+Add depends_on, so permission is assigned before resource creation
+```
+
 ## 1.0.0 (2025-10-29)
 * PR [#1](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/1) - Add module
 
 ```
 Added the module
 ```
-
