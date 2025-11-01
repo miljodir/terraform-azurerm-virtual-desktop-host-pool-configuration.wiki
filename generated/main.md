@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.0.1"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.1.0"
 
   # also any inputs for the module (see below)
 }
@@ -26,6 +26,7 @@ module "main" {
 | Name | Version |
 |------|---------|
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
+| <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | ~> 2.0 |
 | <a name="requirement_azuread"></a> [azuread](#requirement\_azuread) | ~> 3.0 |
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.0 |
@@ -34,7 +35,7 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azapi"></a> [azapi](#provider\_azapi) | n/a |
+| <a name="provider_azapi"></a> [azapi](#provider\_azapi) | ~> 2.0 |
 | <a name="provider_azuread"></a> [azuread](#provider\_azuread) | ~> 3.0 |
 | <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 4.0 |
 | <a name="provider_random"></a> [random](#provider\_random) | ~> 3.0 |
@@ -73,11 +74,14 @@ No modules.
 | [azurerm_virtual_desktop_workspace_application_group_association.app](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_workspace_application_group_association) | resource |
 | [azurerm_virtual_desktop_workspace_application_group_association.desktop](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_workspace_application_group_association) | resource |
 | [random_password.main](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
+| [azapi_resource_list.image_offer_sku_versions](https://registry.terraform.io/providers/azure/azapi/latest/docs/data-sources/resource_list) | data source |
+| [azapi_resource_list.image_offer_skus](https://registry.terraform.io/providers/azure/azapi/latest/docs/data-sources/resource_list) | data source |
 | [azuread_groups.app_groups](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/data-sources/groups) | data source |
 | [azuread_groups.desktop_groups](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/data-sources/groups) | data source |
 | [azuread_users.app_users](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/data-sources/users) | data source |
 | [azuread_users.desktop_users](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/data-sources/users) | data source |
 | [azurerm_client_config.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/client_config) | data source |
+| [azurerm_subscription.current](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/data-sources/subscription) | data source |
 
 ## Inputs
 
@@ -108,8 +112,10 @@ No modules.
 | <a name="input_group_type"></a> [group\_type](#input\_group\_type) | What types of application groups to create. Can create dektop, remote app or both | `string` | `"Desktop"` | no |
 | <a name="input_hostconfig_disk_type"></a> [hostconfig\_disk\_type](#input\_hostconfig\_disk\_type) | The type of disk to use for the virtual machines in the host pool. | `string` | `"StandardSSD_LRS"` | no |
 | <a name="input_hostconfig_image_offer"></a> [hostconfig\_image\_offer](#input\_hostconfig\_image\_offer) | The offer of the image to use for the virtual machines in the host pool. | `string` | `"windows-11"` | no |
-| <a name="input_hostconfig_image_sku"></a> [hostconfig\_image\_sku](#input\_hostconfig\_image\_sku) | The SKU of the image to use for the virtual machines in the host pool. | `string` | `"win11-25h2-avd"` | no |
-| <a name="input_hostconfig_image_version"></a> [hostconfig\_image\_version](#input\_hostconfig\_image\_version) | The version of the image to use for the virtual machines in the host pool. | `string` | `"26200.6584.250915"` | no |
+| <a name="input_hostconfig_image_publisher"></a> [hostconfig\_image\_publisher](#input\_hostconfig\_image\_publisher) | The publisher of the image to use for the virtual machines in the host pool. | `string` | `"MicrosoftWindowsDesktop"` | no |
+| <a name="input_hostconfig_image_publisher_location"></a> [hostconfig\_image\_publisher\_location](#input\_hostconfig\_image\_publisher\_location) | The location of the image publisher to use for the virtual machines in the host pool. NOTE: Must be in CamelCase | `string` | `"NorwayEast"` | no |
+| <a name="input_hostconfig_image_sku"></a> [hostconfig\_image\_sku](#input\_hostconfig\_image\_sku) | The SKU of the image to use for the virtual machines in the host pool. | `string` | `"avd-latest"` | no |
+| <a name="input_hostconfig_image_version"></a> [hostconfig\_image\_version](#input\_hostconfig\_image\_version) | The version of the image to use for the virtual machines in the host pool. | `string` | `"latest"` | no |
 | <a name="input_hostconfig_instance_count"></a> [hostconfig\_instance\_count](#input\_hostconfig\_instance\_count) | The number of instances to create for the virtual machines in the host pool. | `number` | `1` | no |
 | <a name="input_hostconfig_mdm_guid"></a> [hostconfig\_mdm\_guid](#input\_hostconfig\_mdm\_guid) | The MDM GUID to use for the virtual machines in the host pool to join Intune | `string` | `"0000000a-0000-0000-c000-000000000000"` | no |
 | <a name="input_hostconfig_vm_size"></a> [hostconfig\_vm\_size](#input\_hostconfig\_vm\_size) | The size of the virtual machines in the host pool. | `string` | `"Standard_D4as_v6"` | no |
@@ -146,6 +152,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.0 (2025-11-01)
+* PR [#3](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/3) - add-dynamic-image-sku-version-lookup
+
+```
+Add dynamic lookup of latest sku and version for host config images
+```
+
 ## 1.0.1 (2025-10-30)
 * PR [#2](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/2) - fix-depends-on
 
