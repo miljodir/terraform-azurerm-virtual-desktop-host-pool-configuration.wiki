@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.1.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.1.1"
 
   # also any inputs for the module (see below)
 }
@@ -87,7 +87,6 @@ No modules.
 
 | Name | Description | Type | Default | Required |
 |------|-------------|------|---------|:--------:|
-| <a name="input_maximum_sessions_allowed"></a> [maximum\_sessions\_allowed](#input\_maximum\_sessions\_allowed) | The maximum number of sessions allowed on a host in a host pool. This property is only applicable for session-based desktops. | `number` | n/a | yes |
 | <a name="input_name"></a> [name](#input\_name) | shortname og the hostpool. eg. aksmgt, sqlmgt | `string` | n/a | yes |
 | <a name="input_subnet_id"></a> [subnet\_id](#input\_subnet\_id) | The ID of the subnet that the host pool should use | `string` | n/a | yes |
 | <a name="input_subscription_name"></a> [subscription\_name](#input\_subscription\_name) | Name of the subscription | `string` | n/a | yes |
@@ -127,6 +126,7 @@ No modules.
 | <a name="input_kv_username_secret_id"></a> [kv\_username\_secret\_id](#input\_kv\_username\_secret\_id) | Optional. The ID of the username secret in the Key Vault. | `string` | `null` | no |
 | <a name="input_load_balancer_type"></a> [load\_balancer\_type](#input\_load\_balancer\_type) | The type of load balancing to use for a host pool. Possible values are: BreadthFirst, DepthFirst, Persistent | `string` | `"DepthFirst"` | no |
 | <a name="input_location"></a> [location](#input\_location) | location for storage account | `string` | `"norwayeast"` | no |
+| <a name="input_maximum_sessions_allowed"></a> [maximum\_sessions\_allowed](#input\_maximum\_sessions\_allowed) | The maximum number of sessions allowed on a host in a host pool. This property is only applicable for session-based desktops. | `number` | `6` | no |
 | <a name="input_preferred_app_group_type"></a> [preferred\_app\_group\_type](#input\_preferred\_app\_group\_type) | The type of preferred application group type. Possible values are: Desktop, RailApplications | `string` | `"RailApplications"` | no |
 | <a name="input_scaling_description"></a> [scaling\_description](#input\_scaling\_description) | An optional description for the scaling configuration | `string` | `null` | no |
 | <a name="input_scaling_friendly_name"></a> [scaling\_friendly\_name](#input\_scaling\_friendly\_name) | An optional friendly name for the scaling configuration | `string` | `null` | no |
@@ -152,6 +152,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.1 (2025-11-03)
+* PR [#4](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/4) - set default for maximum_sessions_allowed
+
+```
+set default for maximum_sessions_allowed
+```
+
 ## 1.1.0 (2025-11-01)
 * PR [#3](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/3) - add-dynamic-image-sku-version-lookup
 
