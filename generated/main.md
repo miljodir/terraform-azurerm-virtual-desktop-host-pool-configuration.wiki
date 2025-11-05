@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.1.1"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.1.2"
 
   # also any inputs for the module (see below)
 }
@@ -96,9 +96,10 @@ No modules.
 | <a name="input_app_groups"></a> [app\_groups](#input\_app\_groups) | List of AAD groups to assign to the remote application group | `list(string)` | `[]` | no |
 | <a name="input_app_users"></a> [app\_users](#input\_app\_users) | List of AAD users to assign to the remote application group | `list(string)` | `[]` | no |
 | <a name="input_applications"></a> [applications](#input\_applications) | Map of applications to assign to the remote application group. Key is the application name, value is a map of properties. See https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_application for more information | `map(map(string))` | `{}` | no |
+| <a name="input_assign_avd_vnet_permission"></a> [assign\_avd\_vnet\_permission](#input\_assign\_avd\_vnet\_permission) | If true, the module will assign the 'Network Contributor' role to the AVD service principal for the vnet. | `bool` | `true` | no |
 | <a name="input_assign_compute_permission"></a> [assign\_compute\_permission](#input\_assign\_compute\_permission) | If true, the module will assign the 'Desktop Virtualization Virtual Machine Contributor' role to the Host Pool managed identity for the specified resource group. | `bool` | `true` | no |
 | <a name="input_assign_vault_permission"></a> [assign\_vault\_permission](#input\_assign\_vault\_permission) | If true, the module will assign the 'Key Vault Secrets User' role to the Host Pool managed identity for the specified Key Vault. | `bool` | `true` | no |
-| <a name="input_assign_vnet_permission"></a> [assign\_vnet\_permission](#input\_assign\_vnet\_permission) | If true, the module will assign the 'Network Contributor' role to the AVD service principal for the vnet. | `bool` | `true` | no |
+| <a name="input_assign_vnet_permission"></a> [assign\_vnet\_permission](#input\_assign\_vnet\_permission) | If true, the module will assign the 'Network Contributor' role to the host pool managed identity for the vnet. | `bool` | `true` | no |
 | <a name="input_create_app_group"></a> [create\_app\_group](#input\_create\_app\_group) | Whether to create an application group for the host pool | `bool` | `true` | no |
 | <a name="input_custom_rdp_properties"></a> [custom\_rdp\_properties](#input\_custom\_rdp\_properties) | Custom RDP properties for the hostpool. See https://docs.microsoft.com/en-us/azure/virtual-desktop/customize-rdp-properties | `string` | `""` | no |
 | <a name="input_desktop_application_group_name"></a> [desktop\_application\_group\_name](#input\_desktop\_application\_group\_name) | Name of the desktop application group | `string` | `"desktop"` | no |
@@ -152,6 +153,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.2 (2025-11-05)
+* PR [#5](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/5) - fix-vnet-assignment
+
+```
+Separate vnet assignment of host pool identity and AVD service principal
+```
+
 ## 1.1.1 (2025-11-03)
 * PR [#4](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/4) - set default for maximum_sessions_allowed
 
