@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.1.2"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.1.3"
 
   # also any inputs for the module (see below)
 }
@@ -135,6 +135,7 @@ No modules.
 | <a name="input_scaling_timezone"></a> [scaling\_timezone](#input\_scaling\_timezone) | The time zone to use for the scaling configuration | `string` | `"W. Europe Standard Time"` | no |
 | <a name="input_start_vm_on_connect"></a> [start\_vm\_on\_connect](#input\_start\_vm\_on\_connect) | Should the VMs be started when a user connects to the hostpool | `bool` | `true` | no |
 | <a name="input_validate_environment"></a> [validate\_environment](#input\_validate\_environment) | Should the hostpool be a validation environment. Should not be enabled in production | `bool` | `false` | no |
+| <a name="input_vm_name_prefix"></a> [vm\_name\_prefix](#input\_vm\_name\_prefix) | If you don't want a dynamically generated name prefix, specify it here. | `string` | `""` | no |
 | <a name="input_workspace_description"></a> [workspace\_description](#input\_workspace\_description) | A description of the workspace | `string` | `null` | no |
 | <a name="input_workspace_friendly_name"></a> [workspace\_friendly\_name](#input\_workspace\_friendly\_name) | A recognisable name for the workspace | `string` | `null` | no |
 
@@ -153,6 +154,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.1.3 (2025-11-06)
+* PR [#6](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/6) - fix-name-constraint
+
+```
+Workaround for vm prefix name constraint
+```
+
 ## 1.1.2 (2025-11-05)
 * PR [#5](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/5) - fix-vnet-assignment
 
