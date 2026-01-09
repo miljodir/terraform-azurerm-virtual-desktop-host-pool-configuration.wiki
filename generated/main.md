@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.2.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.2.1"
 
   # also any inputs for the module (see below)
 }
@@ -157,6 +157,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.1 (2026-01-09)
+* PR [#8](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/8) - fix-dcr-location
+
+```
+Use default location, DCR must be in same location as log workspace
+```
+
 ## 1.2.0 (2026-01-09)
 * PR [#7](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/7) - add-optional-data-collection-rule
 
