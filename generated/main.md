@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.1.3"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.2.0"
 
   # also any inputs for the module (see below)
 }
@@ -57,6 +57,7 @@ No modules.
 | [azurerm_key_vault.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault) | resource |
 | [azurerm_key_vault_secret.host_pool_admin_password](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret) | resource |
 | [azurerm_key_vault_secret.host_pool_admin_username](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret) | resource |
+| [azurerm_monitor_data_collection_rule.avd_insights](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_data_collection_rule) | resource |
 | [azurerm_resource_group.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
 | [azurerm_role_assignment.app_avd_user](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.app_vmlogin](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
@@ -101,6 +102,7 @@ No modules.
 | <a name="input_assign_vault_permission"></a> [assign\_vault\_permission](#input\_assign\_vault\_permission) | If true, the module will assign the 'Key Vault Secrets User' role to the Host Pool managed identity for the specified Key Vault. | `bool` | `true` | no |
 | <a name="input_assign_vnet_permission"></a> [assign\_vnet\_permission](#input\_assign\_vnet\_permission) | If true, the module will assign the 'Network Contributor' role to the host pool managed identity for the vnet. | `bool` | `true` | no |
 | <a name="input_create_app_group"></a> [create\_app\_group](#input\_create\_app\_group) | Whether to create an application group for the host pool | `bool` | `true` | no |
+| <a name="input_create_data_collection_rule"></a> [create\_data\_collection\_rule](#input\_create\_data\_collection\_rule) | Whether to create a data collection rule for the host pool to send diagnostics to a Log Analytics workspace | `bool` | `true` | no |
 | <a name="input_custom_rdp_properties"></a> [custom\_rdp\_properties](#input\_custom\_rdp\_properties) | Custom RDP properties for the hostpool. See https://docs.microsoft.com/en-us/azure/virtual-desktop/customize-rdp-properties | `string` | `""` | no |
 | <a name="input_desktop_application_group_name"></a> [desktop\_application\_group\_name](#input\_desktop\_application\_group\_name) | Name of the desktop application group | `string` | `"desktop"` | no |
 | <a name="input_desktop_group_description"></a> [desktop\_group\_description](#input\_desktop\_group\_description) | Optional description for the desktop application group | `string` | `null` | no |
@@ -127,6 +129,7 @@ No modules.
 | <a name="input_kv_username_secret_id"></a> [kv\_username\_secret\_id](#input\_kv\_username\_secret\_id) | Optional. The ID of the username secret in the Key Vault. | `string` | `null` | no |
 | <a name="input_load_balancer_type"></a> [load\_balancer\_type](#input\_load\_balancer\_type) | The type of load balancing to use for a host pool. Possible values are: BreadthFirst, DepthFirst, Persistent | `string` | `"DepthFirst"` | no |
 | <a name="input_location"></a> [location](#input\_location) | location for storage account | `string` | `"norwayeast"` | no |
+| <a name="input_log_analytics_workspace_id"></a> [log\_analytics\_workspace\_id](#input\_log\_analytics\_workspace\_id) | The ID of the Log Analytics workspace to send diagnostics to | `string` | `null` | no |
 | <a name="input_maximum_sessions_allowed"></a> [maximum\_sessions\_allowed](#input\_maximum\_sessions\_allowed) | The maximum number of sessions allowed on a host in a host pool. This property is only applicable for session-based desktops. | `number` | `6` | no |
 | <a name="input_preferred_app_group_type"></a> [preferred\_app\_group\_type](#input\_preferred\_app\_group\_type) | The type of preferred application group type. Possible values are: Desktop, RailApplications | `string` | `"RailApplications"` | no |
 | <a name="input_scaling_description"></a> [scaling\_description](#input\_scaling\_description) | An optional description for the scaling configuration | `string` | `null` | no |
@@ -154,6 +157,14 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.0 (2026-01-09)
+* PR [#7](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/7) - add-optional-data-collection-rule
+
+```
+Create optional Data Collection Rule for the host pool.
+Needed for using AVD insights.
+```
+
 ## 1.1.3 (2025-11-06)
 * PR [#6](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/6) - fix-name-constraint
 
