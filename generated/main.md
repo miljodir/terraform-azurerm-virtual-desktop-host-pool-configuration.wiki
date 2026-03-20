@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.2.2"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.2.3"
 
   # also any inputs for the module (see below)
 }
@@ -159,6 +159,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.3 (2026-03-20)
+* PR [#10](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/10) - fix output
+
+```
+fix output
+```
+
 ## 1.2.2 (2026-03-20)
 * PR [#9](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/9) - output created entra id groups
 
