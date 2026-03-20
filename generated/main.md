@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.2.1"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.2.2"
 
   # also any inputs for the module (see below)
 }
@@ -146,6 +146,8 @@ No modules.
 
 | Name | Description |
 |------|-------------|
+| <a name="output_app_group"></a> [app\_group](#output\_app\_group) | n/a |
+| <a name="output_desktop_group"></a> [desktop\_group](#output\_desktop\_group) | n/a |
 | <a name="output_hostconfig"></a> [hostconfig](#output\_hostconfig) | n/a |
 | <a name="output_hostpool"></a> [hostpool](#output\_hostpool) | n/a |
 | <a name="output_key_vault_id"></a> [key\_vault\_id](#output\_key\_vault\_id) | n/a |
@@ -157,6 +159,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.2.2 (2026-03-20)
+* PR [#9](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/9) - output created entra id groups
+
+```
+output created entra id groups
+```
+
 ## 1.2.1 (2026-01-09)
 * PR [#8](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/8) - fix-dcr-location
 
