@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.2.3"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.3.0"
 
   # also any inputs for the module (see below)
 }
@@ -104,6 +104,7 @@ No modules.
 | <a name="input_create_app_group"></a> [create\_app\_group](#input\_create\_app\_group) | Whether to create an application group for the host pool | `bool` | `true` | no |
 | <a name="input_create_data_collection_rule"></a> [create\_data\_collection\_rule](#input\_create\_data\_collection\_rule) | Whether to create a data collection rule for the host pool to send diagnostics to a Log Analytics workspace | `bool` | `true` | no |
 | <a name="input_custom_rdp_properties"></a> [custom\_rdp\_properties](#input\_custom\_rdp\_properties) | Custom RDP properties for the hostpool. See https://docs.microsoft.com/en-us/azure/virtual-desktop/customize-rdp-properties | `string` | `""` | no |
+| <a name="input_default_desktop_display_name"></a> [default\_desktop\_display\_name](#input\_default\_desktop\_display\_name) | Optional display name for the default desktop | `string` | `null` | no |
 | <a name="input_desktop_application_group_name"></a> [desktop\_application\_group\_name](#input\_desktop\_application\_group\_name) | Name of the desktop application group | `string` | `"desktop"` | no |
 | <a name="input_desktop_group_description"></a> [desktop\_group\_description](#input\_desktop\_group\_description) | Optional description for the desktop application group | `string` | `null` | no |
 | <a name="input_desktop_group_friendly_name"></a> [desktop\_group\_friendly\_name](#input\_desktop\_group\_friendly\_name) | Optional friendly name for the desktop application group | `string` | `null` | no |
@@ -159,6 +160,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.3.0 (2026-04-14)
+* PR [#11](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/11) - add option to override default desktop name
+
+```
+add option to override default desktop name
+```
+
 ## 1.2.3 (2026-03-20)
 * PR [#10](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/10) - fix output
 
