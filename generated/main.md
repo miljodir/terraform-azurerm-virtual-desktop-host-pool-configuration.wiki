@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.3.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.4.0"
 
   # also any inputs for the module (see below)
 }
@@ -35,10 +35,10 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="provider_azapi"></a> [azapi](#provider\_azapi) | ~> 2.0 |
-| <a name="provider_azuread"></a> [azuread](#provider\_azuread) | ~> 3.0 |
-| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | ~> 4.0 |
-| <a name="provider_random"></a> [random](#provider\_random) | ~> 3.0 |
+| <a name="provider_azapi"></a> [azapi](#provider\_azapi) | 2.9.0 |
+| <a name="provider_azuread"></a> [azuread](#provider\_azuread) | 3.8.0 |
+| <a name="provider_azurerm"></a> [azurerm](#provider\_azurerm) | 4.71.0 |
+| <a name="provider_random"></a> [random](#provider\_random) | 3.8.1 |
 
 ## Modules
 
@@ -75,6 +75,7 @@ No modules.
 | [azurerm_virtual_desktop_workspace_application_group_association.app](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_workspace_application_group_association) | resource |
 | [azurerm_virtual_desktop_workspace_application_group_association.desktop](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_workspace_application_group_association) | resource |
 | [random_password.main](https://registry.terraform.io/providers/hashicorp/random/latest/docs/resources/password) | resource |
+| [azapi_resource_list.desktops](https://registry.terraform.io/providers/azure/azapi/latest/docs/data-sources/resource_list) | data source |
 | [azapi_resource_list.image_offer_sku_versions](https://registry.terraform.io/providers/azure/azapi/latest/docs/data-sources/resource_list) | data source |
 | [azapi_resource_list.image_offer_skus](https://registry.terraform.io/providers/azure/azapi/latest/docs/data-sources/resource_list) | data source |
 | [azuread_groups.app_groups](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/data-sources/groups) | data source |
@@ -148,6 +149,7 @@ No modules.
 | Name | Description |
 |------|-------------|
 | <a name="output_app_group"></a> [app\_group](#output\_app\_group) | n/a |
+| <a name="output_desktop_connection_uri"></a> [desktop\_connection\_uri](#output\_desktop\_connection\_uri) | Workaround to connect directly to the Desktops using their AVD objectIds, keyed by desktop name. See https://learn.microsoft.com/en-us/azure/virtual-desktop/preferred-application-group-type#expected-behavior for details |
 | <a name="output_desktop_group"></a> [desktop\_group](#output\_desktop\_group) | n/a |
 | <a name="output_hostconfig"></a> [hostconfig](#output\_hostconfig) | n/a |
 | <a name="output_hostpool"></a> [hostpool](#output\_hostpool) | n/a |
@@ -160,6 +162,16 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.4.0 (2026-05-07)
+* PR [#12](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/12) - Improve outputs
+
+```
+Windows App can no longer show both Desktop and RemoteApp, ref https://learn.microsoft.com/en-us/azure/virtual-desktop/preferred-application-group-type#expected-behavior
+
+But it is possible to connect via both methods as  described here
+https://learn.microsoft.com/en-us/azure/virtual-desktop/uri-scheme
+```
+
 ## 1.3.0 (2026-04-14)
 * PR [#11](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/11) - add option to override default desktop name
 
