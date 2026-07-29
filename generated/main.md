@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.4.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.5.0"
 
   # also any inputs for the module (see below)
 }
@@ -28,7 +28,7 @@ module "main" {
 | <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
 | <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | ~> 2.0 |
 | <a name="requirement_azuread"></a> [azuread](#requirement\_azuread) | ~> 3.0 |
-| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | ~> 4.0 |
+| <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0, < 6.0 |
 | <a name="requirement_random"></a> [random](#requirement\_random) | ~> 3.0 |
 
 ## Providers
@@ -162,6 +162,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.5.0 (2026-07-29)
+* PR [#13](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/13) - 5.0 upgrade
+
+```
+Support azurerm 5.x
+```
+
 ## 1.4.0 (2026-05-07)
 * PR [#12](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/12) - Improve outputs
 
