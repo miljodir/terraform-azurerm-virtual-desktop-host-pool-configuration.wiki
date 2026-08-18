@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.5.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.6.0"
 
   # also any inputs for the module (see below)
 }
@@ -122,7 +122,10 @@ No modules.
 | <a name="input_hostconfig_image_version"></a> [hostconfig\_image\_version](#input\_hostconfig\_image\_version) | The version of the image to use for the virtual machines in the host pool. | `string` | `"latest"` | no |
 | <a name="input_hostconfig_instance_count"></a> [hostconfig\_instance\_count](#input\_hostconfig\_instance\_count) | The number of instances to create for the virtual machines in the host pool. | `number` | `1` | no |
 | <a name="input_hostconfig_mdm_guid"></a> [hostconfig\_mdm\_guid](#input\_hostconfig\_mdm\_guid) | The MDM GUID to use for the virtual machines in the host pool to join Intune | `string` | `"0000000a-0000-0000-c000-000000000000"` | no |
+| <a name="input_hostconfig_secure_boot_enabled"></a> [hostconfig\_secure\_boot\_enabled](#input\_hostconfig\_secure\_boot\_enabled) | Whether Secure Boot is enabled for the virtual machines. | `bool` | `true` | no |
+| <a name="input_hostconfig_security_type"></a> [hostconfig\_security\_type](#input\_hostconfig\_security\_type) | The security type for the virtual machines. TrustedLaunch enables Secure Boot and vTPM by default. | `string` | `"TrustedLaunch"` | no |
 | <a name="input_hostconfig_vm_size"></a> [hostconfig\_vm\_size](#input\_hostconfig\_vm\_size) | The size of the virtual machines in the host pool. | `string` | `"Standard_D4as_v6"` | no |
+| <a name="input_hostconfig_vtpm_enabled"></a> [hostconfig\_vtpm\_enabled](#input\_hostconfig\_vtpm\_enabled) | Whether virtual TPM is enabled for the virtual machines. | `bool` | `true` | no |
 | <a name="input_hostpool_description"></a> [hostpool\_description](#input\_hostpool\_description) | A description of the hostpool | `string` | `null` | no |
 | <a name="input_hostpool_friendly_name"></a> [hostpool\_friendly\_name](#input\_hostpool\_friendly\_name) | A recognisable name for the workspace | `string` | `null` | no |
 | <a name="input_hostpool_location"></a> [hostpool\_location](#input\_hostpool\_location) | location for workspace and hostpool | `string` | `"westeurope"` | no |
@@ -162,6 +165,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.6.0 (2026-08-18)
+* PR [#14](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/14) - Enable Trusted Launch by default
+
+```
+Enable Trusted Launch, Secure Boot, and vTPM by default for session hosts.
+```
+
 ## 1.5.0 (2026-07-29)
 * PR [#13](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/13) - 5.0 upgrade
 
