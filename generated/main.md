@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.6.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.7.0"
 
   # also any inputs for the module (see below)
 }
@@ -114,16 +114,25 @@ No modules.
 | <a name="input_enable_scaling"></a> [enable\_scaling](#input\_enable\_scaling) | Enable a default scaling of the hostpool | `bool` | `true` | no |
 | <a name="input_entra_id_host_group_prefix"></a> [entra\_id\_host\_group\_prefix](#input\_entra\_id\_host\_group\_prefix) | Prefix for the host group name in Entra ID | `string` | `"MDM Windows 11 AVD Devices"` | no |
 | <a name="input_group_type"></a> [group\_type](#input\_group\_type) | What types of application groups to create. Can create dektop, remote app or both | `string` | `"Desktop"` | no |
+| <a name="input_hostconfig_canary_policy"></a> [hostconfig\_canary\_policy](#input\_hostconfig\_canary\_policy) | Whether to provision a canary VM: Always, Auto, or Never. | `string` | `"Never"` | no |
+| <a name="input_hostconfig_custom_configuration_script_url"></a> [hostconfig\_custom\_configuration\_script\_url](#input\_hostconfig\_custom\_configuration\_script\_url) | Publicly reachable HTTPS URL of a custom configuration PowerShell script. Use immutable, secret-free content. Null omits the property. | `string` | `null` | no |
+| <a name="input_hostconfig_delete_original_vm"></a> [hostconfig\_delete\_original\_vm](#input\_hostconfig\_delete\_original\_vm) | Delete original VMs during session host updates. Set false to retain deallocated originals; this does not protect resources from Terraform destroy. | `bool` | `true` | no |
 | <a name="input_hostconfig_disk_type"></a> [hostconfig\_disk\_type](#input\_hostconfig\_disk\_type) | The type of disk to use for the virtual machines in the host pool. | `string` | `"StandardSSD_LRS"` | no |
+| <a name="input_hostconfig_failed_session_host_cleanup_policy"></a> [hostconfig\_failed\_session\_host\_cleanup\_policy](#input\_hostconfig\_failed\_session\_host\_cleanup\_policy) | Cleanup policy for failed session host provisioning: KeepAll, KeepNone, or KeepOne. | `string` | `"KeepOne"` | no |
 | <a name="input_hostconfig_image_offer"></a> [hostconfig\_image\_offer](#input\_hostconfig\_image\_offer) | The offer of the image to use for the virtual machines in the host pool. | `string` | `"windows-11"` | no |
 | <a name="input_hostconfig_image_publisher"></a> [hostconfig\_image\_publisher](#input\_hostconfig\_image\_publisher) | The publisher of the image to use for the virtual machines in the host pool. | `string` | `"MicrosoftWindowsDesktop"` | no |
 | <a name="input_hostconfig_image_publisher_location"></a> [hostconfig\_image\_publisher\_location](#input\_hostconfig\_image\_publisher\_location) | The location of the image publisher to use for the virtual machines in the host pool. NOTE: Must be in CamelCase | `string` | `"NorwayEast"` | no |
 | <a name="input_hostconfig_image_sku"></a> [hostconfig\_image\_sku](#input\_hostconfig\_image\_sku) | The SKU of the image to use for the virtual machines in the host pool. | `string` | `"avd-latest"` | no |
 | <a name="input_hostconfig_image_version"></a> [hostconfig\_image\_version](#input\_hostconfig\_image\_version) | The version of the image to use for the virtual machines in the host pool. | `string` | `"latest"` | no |
 | <a name="input_hostconfig_instance_count"></a> [hostconfig\_instance\_count](#input\_hostconfig\_instance\_count) | The number of instances to create for the virtual machines in the host pool. | `number` | `1` | no |
+| <a name="input_hostconfig_logoff_delay_minutes"></a> [hostconfig\_logoff\_delay\_minutes](#input\_hostconfig\_logoff\_delay\_minutes) | Grace period before signing users out during a session host update, from 0 to 60 minutes. | `number` | `10` | no |
+| <a name="input_hostconfig_logoff_message"></a> [hostconfig\_logoff\_message](#input\_hostconfig\_logoff\_message) | Sign-out notification for session host updates, at most 260 characters. | `string` | `"AVD oppdateres, du blir logget av om 10 minutter"` | no |
+| <a name="input_hostconfig_max_vms_removed"></a> [hostconfig\_max\_vms\_removed](#input\_hostconfig\_max\_vms\_removed) | Maximum number of session hosts unavailable concurrently during an update. | `number` | `2` | no |
 | <a name="input_hostconfig_mdm_guid"></a> [hostconfig\_mdm\_guid](#input\_hostconfig\_mdm\_guid) | The MDM GUID to use for the virtual machines in the host pool to join Intune | `string` | `"0000000a-0000-0000-c000-000000000000"` | no |
+| <a name="input_hostconfig_provisioning_enabled"></a> [hostconfig\_provisioning\_enabled](#input\_hostconfig\_provisioning\_enabled) | Create session host configuration and management resources. Set false only for initial preparation before enabling provisioning; disabling later removes these resources. | `bool` | `true` | no |
 | <a name="input_hostconfig_secure_boot_enabled"></a> [hostconfig\_secure\_boot\_enabled](#input\_hostconfig\_secure\_boot\_enabled) | Whether Secure Boot is enabled for the virtual machines. | `bool` | `true` | no |
 | <a name="input_hostconfig_security_type"></a> [hostconfig\_security\_type](#input\_hostconfig\_security\_type) | The security type for the virtual machines. TrustedLaunch enables Secure Boot and vTPM by default. | `string` | `"TrustedLaunch"` | no |
+| <a name="input_hostconfig_set_drain_mode"></a> [hostconfig\_set\_drain\_mode](#input\_hostconfig\_set\_drain\_mode) | Place newly provisioned session hosts in drain mode until an operator verifies readiness and allows new sessions. | `bool` | `false` | no |
 | <a name="input_hostconfig_vm_size"></a> [hostconfig\_vm\_size](#input\_hostconfig\_vm\_size) | The size of the virtual machines in the host pool. | `string` | `"Standard_D4as_v6"` | no |
 | <a name="input_hostconfig_vtpm_enabled"></a> [hostconfig\_vtpm\_enabled](#input\_hostconfig\_vtpm\_enabled) | Whether virtual TPM is enabled for the virtual machines. | `bool` | `true` | no |
 | <a name="input_hostpool_description"></a> [hostpool\_description](#input\_hostpool\_description) | A description of the hostpool | `string` | `null` | no |
@@ -154,7 +163,8 @@ No modules.
 | <a name="output_app_group"></a> [app\_group](#output\_app\_group) | n/a |
 | <a name="output_desktop_connection_uri"></a> [desktop\_connection\_uri](#output\_desktop\_connection\_uri) | Workaround to connect directly to the Desktops using their AVD objectIds, keyed by desktop name. See https://learn.microsoft.com/en-us/azure/virtual-desktop/preferred-application-group-type#expected-behavior for details |
 | <a name="output_desktop_group"></a> [desktop\_group](#output\_desktop\_group) | n/a |
-| <a name="output_hostconfig"></a> [hostconfig](#output\_hostconfig) | n/a |
+| <a name="output_host_group"></a> [host\_group](#output\_host\_group) | Dynamic Entra device group for session hosts; use object\_id and display\_name for Intune assignments. |
+| <a name="output_hostconfig"></a> [hostconfig](#output\_hostconfig) | Session host configuration resource, or null during initial preparation. |
 | <a name="output_hostpool"></a> [hostpool](#output\_hostpool) | n/a |
 | <a name="output_key_vault_id"></a> [key\_vault\_id](#output\_key\_vault\_id) | n/a |
 | <a name="output_resource_group"></a> [resource\_group](#output\_resource\_group) | n/a |
@@ -165,6 +175,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.7.0 (2026-10-27)
+* PR [#15](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/15) - feat: add staged AVD host provisioning and lifecycle controls
+
+```
+Add optional staged session host provisioning, custom PowerShell bootstrap, initial drain, original VM retention, update batch, cleanup/canary, and sign-out controls while preserving existing defaults and resource state. Expose the dynamic Entra host group and match custom VM prefixes in device membership. Update reusable workflow release pins and add credential-free module validation in CI.
+```
+
 ## 1.6.0 (2026-08-18)
 * PR [#14](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/14) - Enable Trusted Launch by default
 
