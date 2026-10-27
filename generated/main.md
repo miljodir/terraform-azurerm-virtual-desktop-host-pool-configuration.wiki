@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.7.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.8.0"
 
   # also any inputs for the module (see below)
 }
@@ -58,15 +58,21 @@ No modules.
 | [azurerm_key_vault_secret.host_pool_admin_password](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret) | resource |
 | [azurerm_key_vault_secret.host_pool_admin_username](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret) | resource |
 | [azurerm_monitor_data_collection_rule.avd_insights](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_data_collection_rule) | resource |
+| [azurerm_private_endpoint.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
+| [azurerm_resource_group.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
 | [azurerm_resource_group.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
 | [azurerm_role_assignment.app_avd_user](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.app_vmlogin](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.avd_network_contributor](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.desktop_avd_user](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.desktop_vmlogin](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
+| [azurerm_role_assignment.fslogix_administrators](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
+| [azurerm_role_assignment.fslogix_users](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.pool_compute_contributor](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.pool_network_contributor](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.pool_vault_secrets_user](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
+| [azurerm_storage_account.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account) | resource |
+| [azurerm_storage_share.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_share) | resource |
 | [azurerm_virtual_desktop_application.apps](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_application) | resource |
 | [azurerm_virtual_desktop_application_group.app](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_application_group) | resource |
 | [azurerm_virtual_desktop_application_group.desktop](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_application_group) | resource |
@@ -113,6 +119,7 @@ No modules.
 | <a name="input_desktop_users"></a> [desktop\_users](#input\_desktop\_users) | List of AAD users to assign to the desktop application group | `list(string)` | `[]` | no |
 | <a name="input_enable_scaling"></a> [enable\_scaling](#input\_enable\_scaling) | Enable a default scaling of the hostpool | `bool` | `true` | no |
 | <a name="input_entra_id_host_group_prefix"></a> [entra\_id\_host\_group\_prefix](#input\_entra\_id\_host\_group\_prefix) | Prefix for the host group name in Entra ID | `string` | `"MDM Windows 11 AVD Devices"` | no |
+| <a name="input_fslogix"></a> [fslogix](#input\_fslogix) | Optional private cloud-only Entra FSLogix storage and rendered host bootstrap. Null leaves all existing module behavior unchanged. Group maps use stable caller-chosen keys and Entra object IDs as values. | <pre>object({<br>    storage_account_name       = string<br>    private_endpoint_subnet_id = string<br>    private_dns_zone_id        = string<br>    user_group_ids             = map(string)<br>    administrator_group_ids    = map(string)<br>    create_resource_group      = optional(bool, true)<br>    resource_group_name        = optional(string)<br>    location                   = optional(string)<br>    replication_type           = optional(string, "ZRS")<br>    share_name                 = optional(string, "profiles")<br>    quota_gib                  = optional(number, 100)<br>  })</pre> | `null` | no |
 | <a name="input_group_type"></a> [group\_type](#input\_group\_type) | What types of application groups to create. Can create dektop, remote app or both | `string` | `"Desktop"` | no |
 | <a name="input_hostconfig_canary_policy"></a> [hostconfig\_canary\_policy](#input\_hostconfig\_canary\_policy) | Whether to provision a canary VM: Always, Auto, or Never. | `string` | `"Never"` | no |
 | <a name="input_hostconfig_custom_configuration_script_url"></a> [hostconfig\_custom\_configuration\_script\_url](#input\_hostconfig\_custom\_configuration\_script\_url) | Publicly reachable HTTPS URL of a custom configuration PowerShell script. Use immutable, secret-free content. Null omits the property. | `string` | `null` | no |
@@ -163,6 +170,8 @@ No modules.
 | <a name="output_app_group"></a> [app\_group](#output\_app\_group) | n/a |
 | <a name="output_desktop_connection_uri"></a> [desktop\_connection\_uri](#output\_desktop\_connection\_uri) | Workaround to connect directly to the Desktops using their AVD objectIds, keyed by desktop name. See https://learn.microsoft.com/en-us/azure/virtual-desktop/preferred-application-group-type#expected-behavior for details |
 | <a name="output_desktop_group"></a> [desktop\_group](#output\_desktop\_group) | n/a |
+| <a name="output_fslogix"></a> [fslogix](#output\_fslogix) | Persistent profile storage contract, or null when disabled. Resource IDs use ARM scopes; profile\_path is the SMB UNC. |
+| <a name="output_fslogix_bootstrap"></a> [fslogix\_bootstrap](#output\_fslogix\_bootstrap) | Canonical template path plus fully rendered secret-free PowerShell and deterministic version/content hashes, or null when disabled. Publish content, not the unrendered source\_path. |
 | <a name="output_host_group"></a> [host\_group](#output\_host\_group) | Dynamic Entra device group for session hosts; use object\_id and display\_name for Intune assignments. |
 | <a name="output_hostconfig"></a> [hostconfig](#output\_hostconfig) | Session host configuration resource, or null during initial preparation. |
 | <a name="output_hostpool"></a> [hostpool](#output\_hostpool) | n/a |
@@ -175,6 +184,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.8.0 (2026-10-27)
+* PR [#16](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/16) - feat: optional persistent FSLogix profiles and reusable host bootstrap
+
+```
+Add optional private FSLogix profile storage and reusable immutable host bootstrap while preserving existing module defaults.
+```
+
 ## 1.7.0 (2026-10-27)
 * PR [#15](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/15) - feat: add staged AVD host provisioning and lifecycle controls
 
