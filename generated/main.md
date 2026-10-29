@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.8.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.9.0"
 
   # also any inputs for the module (see below)
 }
@@ -25,7 +25,7 @@ module "main" {
 
 | Name | Version |
 |------|---------|
-| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | ~> 1.5 |
+| <a name="requirement_terraform"></a> [terraform](#requirement\_terraform) | >= 1.7, < 2.0 |
 | <a name="requirement_azapi"></a> [azapi](#requirement\_azapi) | ~> 2.0 |
 | <a name="requirement_azuread"></a> [azuread](#requirement\_azuread) | ~> 3.0 |
 | <a name="requirement_azurerm"></a> [azurerm](#requirement\_azurerm) | >= 4.0, < 6.0 |
@@ -42,7 +42,9 @@ module "main" {
 
 ## Modules
 
-No modules.
+| Name | Source | Version |
+|------|--------|---------|
+| <a name="module_fslogix"></a> [fslogix](#module\_fslogix) | miljodir/storage-account/azurerm | ~> 1.12 |
 
 ## Resources
 
@@ -58,7 +60,6 @@ No modules.
 | [azurerm_key_vault_secret.host_pool_admin_password](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret) | resource |
 | [azurerm_key_vault_secret.host_pool_admin_username](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/key_vault_secret) | resource |
 | [azurerm_monitor_data_collection_rule.avd_insights](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/monitor_data_collection_rule) | resource |
-| [azurerm_private_endpoint.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/private_endpoint) | resource |
 | [azurerm_resource_group.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
 | [azurerm_resource_group.main](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/resource_group) | resource |
 | [azurerm_role_assignment.app_avd_user](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
@@ -71,7 +72,6 @@ No modules.
 | [azurerm_role_assignment.pool_compute_contributor](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.pool_network_contributor](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.pool_vault_secrets_user](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
-| [azurerm_storage_account.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_account) | resource |
 | [azurerm_storage_share.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_share) | resource |
 | [azurerm_virtual_desktop_application.apps](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_application) | resource |
 | [azurerm_virtual_desktop_application_group.app](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_application_group) | resource |
@@ -119,7 +119,7 @@ No modules.
 | <a name="input_desktop_users"></a> [desktop\_users](#input\_desktop\_users) | List of AAD users to assign to the desktop application group | `list(string)` | `[]` | no |
 | <a name="input_enable_scaling"></a> [enable\_scaling](#input\_enable\_scaling) | Enable a default scaling of the hostpool | `bool` | `true` | no |
 | <a name="input_entra_id_host_group_prefix"></a> [entra\_id\_host\_group\_prefix](#input\_entra\_id\_host\_group\_prefix) | Prefix for the host group name in Entra ID | `string` | `"MDM Windows 11 AVD Devices"` | no |
-| <a name="input_fslogix"></a> [fslogix](#input\_fslogix) | Optional private cloud-only Entra FSLogix storage and rendered host bootstrap. Null leaves all existing module behavior unchanged. Group maps use stable caller-chosen keys and Entra object IDs as values. | <pre>object({<br>    storage_account_name       = string<br>    private_endpoint_subnet_id = string<br>    private_dns_zone_id        = string<br>    user_group_ids             = map(string)<br>    administrator_group_ids    = map(string)<br>    create_resource_group      = optional(bool, true)<br>    resource_group_name        = optional(string)<br>    location                   = optional(string)<br>    replication_type           = optional(string, "ZRS")<br>    share_name                 = optional(string, "profiles")<br>    quota_gib                  = optional(number, 100)<br>  })</pre> | `null` | no |
+| <a name="input_fslogix"></a> [fslogix](#input\_fslogix) | Optional private cloud-only Entra FSLogix storage and rendered host bootstrap. Null leaves all existing module behavior unchanged. Group maps use stable caller-chosen keys and Entra object IDs as values. | <pre>object({<br/>    storage_account_name       = string<br/>    private_endpoint_subnet_id = string<br/>    private_dns_zone_id        = optional(string)<br/>    user_group_ids             = map(string)<br/>    administrator_group_ids    = map(string)<br/>    create_resource_group      = optional(bool, true)<br/>    resource_group_name        = optional(string)<br/>    location                   = optional(string)<br/>    replication_type           = optional(string, "ZRS")<br/>    share_name                 = optional(string, "profiles")<br/>    quota_gib                  = optional(number, 100)<br/>    smb_security_profile       = optional(string, "maximum_security")<br/>    smb_settings = optional(object({<br/>      versions                        = list(string)<br/>      authentication_types            = list(string)<br/>      kerberos_ticket_encryption_type = list(string)<br/>      channel_encryption_type         = list(string)<br/>    }))<br/>  })</pre> | `null` | no |
 | <a name="input_group_type"></a> [group\_type](#input\_group\_type) | What types of application groups to create. Can create dektop, remote app or both | `string` | `"Desktop"` | no |
 | <a name="input_hostconfig_canary_policy"></a> [hostconfig\_canary\_policy](#input\_hostconfig\_canary\_policy) | Whether to provision a canary VM: Always, Auto, or Never. | `string` | `"Never"` | no |
 | <a name="input_hostconfig_custom_configuration_script_url"></a> [hostconfig\_custom\_configuration\_script\_url](#input\_hostconfig\_custom\_configuration\_script\_url) | Publicly reachable HTTPS URL of a custom configuration PowerShell script. Use immutable, secret-free content. Null omits the property. | `string` | `null` | no |
@@ -155,7 +155,7 @@ No modules.
 | <a name="input_preferred_app_group_type"></a> [preferred\_app\_group\_type](#input\_preferred\_app\_group\_type) | The type of preferred application group type. Possible values are: Desktop, RailApplications | `string` | `"RailApplications"` | no |
 | <a name="input_scaling_description"></a> [scaling\_description](#input\_scaling\_description) | An optional description for the scaling configuration | `string` | `null` | no |
 | <a name="input_scaling_friendly_name"></a> [scaling\_friendly\_name](#input\_scaling\_friendly\_name) | An optional friendly name for the scaling configuration | `string` | `null` | no |
-| <a name="input_scaling_schedules"></a> [scaling\_schedules](#input\_scaling\_schedules) | Optionally create your own scaling schedules. See https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan#configure-a-schedule | <pre>map(object({<br>    days_of_week                         = list(string)<br>    ramp_up_start_time                   = string<br>    ramp_up_load_balancing_algorithm     = optional(string)<br>    ramp_up_minimum_hosts_percent        = optional(number)<br>    ramp_up_capacity_threshold_percent   = number<br>    peak_start_time                      = string<br>    peak_load_balancing_algorithm        = optional(string)<br>    ramp_down_start_time                 = string<br>    ramp_down_load_balancing_algorithm   = optional(string)<br>    ramp_down_minimum_hosts_percent      = number<br>    ramp_down_force_logoff_users         = bool<br>    ramp_down_wait_time_minutes          = number<br>    ramp_down_notification_message       = optional(string, "This host will soon shutdown. Save your work and sign out.")<br>    ramp_down_capacity_threshold_percent = optional(number)<br>    ramp_down_stop_hosts_when            = string<br>    off_peak_start_time                  = string<br>    off_peak_load_balancing_algorithm    = optional(string)<br>  }))</pre> | <pre>{<br>  "Sunday-patch": {<br>    "days_of_week": [<br>      "Sunday"<br>    ],<br>    "off_peak_start_time": "12:45",<br>    "peak_start_time": "10:01",<br>    "ramp_down_capacity_threshold_percent": 100,<br>    "ramp_down_force_logoff_users": true,<br>    "ramp_down_minimum_hosts_percent": 0,<br>    "ramp_down_start_time": "12:30",<br>    "ramp_down_stop_hosts_when": "ZeroActiveSessions",<br>    "ramp_down_wait_time_minutes": 10,<br>    "ramp_up_capacity_threshold_percent": 100,<br>    "ramp_up_minimum_hosts_percent": 100,<br>    "ramp_up_start_time": "10:00",<br>    "scaling_timezone": "UTC"<br>  },<br>  "Weekdays": {<br>    "days_of_week": [<br>      "Monday",<br>      "Tuesday",<br>      "Wednesday",<br>      "Thursday",<br>      "Friday"<br>    ],<br>    "off_peak_start_time": "17:30",<br>    "peak_start_time": "08:00",<br>    "ramp_down_capacity_threshold_percent": 100,<br>    "ramp_down_force_logoff_users": true,<br>    "ramp_down_minimum_hosts_percent": 0,<br>    "ramp_down_start_time": "16:45",<br>    "ramp_down_stop_hosts_when": "ZeroActiveSessions",<br>    "ramp_down_wait_time_minutes": 30,<br>    "ramp_up_capacity_threshold_percent": 50,<br>    "ramp_up_minimum_hosts_percent": 0,<br>    "ramp_up_start_time": "07:00"<br>  }<br>}</pre> | no |
+| <a name="input_scaling_schedules"></a> [scaling\_schedules](#input\_scaling\_schedules) | Optionally create your own scaling schedules. See https://learn.microsoft.com/en-us/azure/virtual-desktop/autoscale-scaling-plan#configure-a-schedule | <pre>map(object({<br/>    days_of_week                         = list(string)<br/>    ramp_up_start_time                   = string<br/>    ramp_up_load_balancing_algorithm     = optional(string)<br/>    ramp_up_minimum_hosts_percent        = optional(number)<br/>    ramp_up_capacity_threshold_percent   = number<br/>    peak_start_time                      = string<br/>    peak_load_balancing_algorithm        = optional(string)<br/>    ramp_down_start_time                 = string<br/>    ramp_down_load_balancing_algorithm   = optional(string)<br/>    ramp_down_minimum_hosts_percent      = number<br/>    ramp_down_force_logoff_users         = bool<br/>    ramp_down_wait_time_minutes          = number<br/>    ramp_down_notification_message       = optional(string, "This host will soon shutdown. Save your work and sign out.")<br/>    ramp_down_capacity_threshold_percent = optional(number)<br/>    ramp_down_stop_hosts_when            = string<br/>    off_peak_start_time                  = string<br/>    off_peak_load_balancing_algorithm    = optional(string)<br/>  }))</pre> | <pre>{<br/>  "Sunday-patch": {<br/>    "days_of_week": [<br/>      "Sunday"<br/>    ],<br/>    "off_peak_start_time": "12:45",<br/>    "peak_start_time": "10:01",<br/>    "ramp_down_capacity_threshold_percent": 100,<br/>    "ramp_down_force_logoff_users": true,<br/>    "ramp_down_minimum_hosts_percent": 0,<br/>    "ramp_down_start_time": "12:30",<br/>    "ramp_down_stop_hosts_when": "ZeroActiveSessions",<br/>    "ramp_down_wait_time_minutes": 10,<br/>    "ramp_up_capacity_threshold_percent": 100,<br/>    "ramp_up_minimum_hosts_percent": 100,<br/>    "ramp_up_start_time": "10:00",<br/>    "scaling_timezone": "UTC"<br/>  },<br/>  "Weekdays": {<br/>    "days_of_week": [<br/>      "Monday",<br/>      "Tuesday",<br/>      "Wednesday",<br/>      "Thursday",<br/>      "Friday"<br/>    ],<br/>    "off_peak_start_time": "17:30",<br/>    "peak_start_time": "08:00",<br/>    "ramp_down_capacity_threshold_percent": 100,<br/>    "ramp_down_force_logoff_users": true,<br/>    "ramp_down_minimum_hosts_percent": 0,<br/>    "ramp_down_start_time": "16:45",<br/>    "ramp_down_stop_hosts_when": "ZeroActiveSessions",<br/>    "ramp_down_wait_time_minutes": 30,<br/>    "ramp_up_capacity_threshold_percent": 50,<br/>    "ramp_up_minimum_hosts_percent": 0,<br/>    "ramp_up_start_time": "07:00"<br/>  }<br/>}</pre> | no |
 | <a name="input_scaling_timezone"></a> [scaling\_timezone](#input\_scaling\_timezone) | The time zone to use for the scaling configuration | `string` | `"W. Europe Standard Time"` | no |
 | <a name="input_start_vm_on_connect"></a> [start\_vm\_on\_connect](#input\_start\_vm\_on\_connect) | Should the VMs be started when a user connects to the hostpool | `bool` | `true` | no |
 | <a name="input_validate_environment"></a> [validate\_environment](#input\_validate\_environment) | Should the hostpool be a validation environment. Should not be enabled in production | `bool` | `false` | no |
@@ -184,6 +184,13 @@ No modules.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.9.0 (2026-10-29)
+* PR [#21](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/21) - Trigger new release
+
+```
+Update fslogix compat
+```
+
 ## 1.8.0 (2026-10-27)
 * PR [#16](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/16) - feat: optional persistent FSLogix profiles and reusable host bootstrap
 
