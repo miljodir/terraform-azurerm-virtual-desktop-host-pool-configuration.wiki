@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.9.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.11.0"
 
   # also any inputs for the module (see below)
 }
@@ -53,6 +53,7 @@ module "main" {
 | [azapi_resource.avd_host_config](https://registry.terraform.io/providers/azure/azapi/latest/docs/resources/resource) | resource |
 | [azapi_resource.avd_host_management](https://registry.terraform.io/providers/azure/azapi/latest/docs/resources/resource) | resource |
 | [azapi_resource.avd_host_pool](https://registry.terraform.io/providers/azure/azapi/latest/docs/resources/resource) | resource |
+| [azapi_update_resource.fslogix_share_provisioning](https://registry.terraform.io/providers/azure/azapi/latest/docs/resources/update_resource) | resource |
 | [azuread_group.app_users](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/group) | resource |
 | [azuread_group.avd_host_group](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/group) | resource |
 | [azuread_group.desktop_users](https://registry.terraform.io/providers/hashicorp/azuread/latest/docs/resources/group) | resource |
@@ -119,7 +120,7 @@ module "main" {
 | <a name="input_desktop_users"></a> [desktop\_users](#input\_desktop\_users) | List of AAD users to assign to the desktop application group | `list(string)` | `[]` | no |
 | <a name="input_enable_scaling"></a> [enable\_scaling](#input\_enable\_scaling) | Enable a default scaling of the hostpool | `bool` | `true` | no |
 | <a name="input_entra_id_host_group_prefix"></a> [entra\_id\_host\_group\_prefix](#input\_entra\_id\_host\_group\_prefix) | Prefix for the host group name in Entra ID | `string` | `"MDM Windows 11 AVD Devices"` | no |
-| <a name="input_fslogix"></a> [fslogix](#input\_fslogix) | Optional private cloud-only Entra FSLogix storage and rendered host bootstrap. Null leaves all existing module behavior unchanged. Group maps use stable caller-chosen keys and Entra object IDs as values. | <pre>object({<br/>    storage_account_name       = string<br/>    private_endpoint_subnet_id = string<br/>    private_dns_zone_id        = optional(string)<br/>    user_group_ids             = map(string)<br/>    administrator_group_ids    = map(string)<br/>    create_resource_group      = optional(bool, true)<br/>    resource_group_name        = optional(string)<br/>    location                   = optional(string)<br/>    replication_type           = optional(string, "ZRS")<br/>    share_name                 = optional(string, "profiles")<br/>    quota_gib                  = optional(number, 100)<br/>    smb_security_profile       = optional(string, "maximum_security")<br/>    smb_settings = optional(object({<br/>      versions                        = list(string)<br/>      authentication_types            = list(string)<br/>      kerberos_ticket_encryption_type = list(string)<br/>      channel_encryption_type         = list(string)<br/>    }))<br/>  })</pre> | `null` | no |
+| <a name="input_fslogix"></a> [fslogix](#input\_fslogix) | Optional private cloud-only Entra FSLogix storage and rendered host bootstrap. Null leaves all existing module behavior unchanged. Group maps use stable caller-chosen keys and Entra object IDs as values. | <pre>object({<br/>    storage_account_name       = string<br/>    private_endpoint_subnet_id = string<br/>    private_dns_zone_id        = optional(string)<br/>    user_group_ids             = map(string)<br/>    administrator_group_ids    = map(string)<br/>    create_resource_group      = optional(bool, true)<br/>    resource_group_name        = optional(string)<br/>    location                   = optional(string)<br/>    replication_type           = optional(string, "ZRS")<br/>    share_name                 = optional(string, "profiles")<br/>    quota_gib                  = optional(number, 100)<br/>    # Provisioned v2 (e.g. PremiumV2_ZRS) applies only to new accounts; changing it replaces the account.<br/>    provisioned_billing_model_version = optional(string)<br/>    provisioned_iops                  = optional(number)<br/>    provisioned_bandwidth_mibps       = optional(number)<br/>    smb_security_profile              = optional(string, "maximum_security")<br/>    smb_settings = optional(object({<br/>      versions                        = list(string)<br/>      authentication_types            = list(string)<br/>      kerberos_ticket_encryption_type = list(string)<br/>      channel_encryption_type         = list(string)<br/>    }))<br/>  })</pre> | `null` | no |
 | <a name="input_group_type"></a> [group\_type](#input\_group\_type) | What types of application groups to create. Can create dektop, remote app or both | `string` | `"Desktop"` | no |
 | <a name="input_hostconfig_canary_policy"></a> [hostconfig\_canary\_policy](#input\_hostconfig\_canary\_policy) | Whether to provision a canary VM: Always, Auto, or Never. | `string` | `"Never"` | no |
 | <a name="input_hostconfig_custom_configuration_script_url"></a> [hostconfig\_custom\_configuration\_script\_url](#input\_hostconfig\_custom\_configuration\_script\_url) | Publicly reachable HTTPS URL of a custom configuration PowerShell script. Use immutable, secret-free content. Null omits the property. | `string` | `null` | no |
@@ -159,7 +160,7 @@ module "main" {
 | <a name="input_scaling_timezone"></a> [scaling\_timezone](#input\_scaling\_timezone) | The time zone to use for the scaling configuration | `string` | `"W. Europe Standard Time"` | no |
 | <a name="input_start_vm_on_connect"></a> [start\_vm\_on\_connect](#input\_start\_vm\_on\_connect) | Should the VMs be started when a user connects to the hostpool | `bool` | `true` | no |
 | <a name="input_validate_environment"></a> [validate\_environment](#input\_validate\_environment) | Should the hostpool be a validation environment. Should not be enabled in production | `bool` | `false` | no |
-| <a name="input_vm_name_prefix"></a> [vm\_name\_prefix](#input\_vm\_name\_prefix) | If you don't want a dynamically generated name prefix, specify it here. | `string` | `""` | no |
+| <a name="input_vm_name_prefix"></a> [vm\_name\_prefix](#input\_vm\_name\_prefix) | If you don't want a dynamically generated name prefix, specify it here. AVD names session hosts '<prefix>-<n>' with an unpadded sequential number starting at 0 (e.g. prefix-0, prefix-1). | `string` | `""` | no |
 | <a name="input_workspace_description"></a> [workspace\_description](#input\_workspace\_description) | A description of the workspace | `string` | `null` | no |
 | <a name="input_workspace_friendly_name"></a> [workspace\_friendly\_name](#input\_workspace\_friendly\_name) | A recognisable name for the workspace | `string` | `null` | no |
 
@@ -184,6 +185,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.11.0 (2026-12-09)
+* PR [#26](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/26) - Allow 10-character AVD host pool short names
+
+```
+Allow AVD host pool short names up to 10 characters. The effective VM name prefix remains limited to 11 characters.
+```
+
 ## 1.9.0 (2026-10-29)
 * PR [#21](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/21) - Trigger new release
 
