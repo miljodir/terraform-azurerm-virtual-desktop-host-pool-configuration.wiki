@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=0.1.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=0.2.0"
 
   # also any inputs for the module (see below)
 }
@@ -50,10 +50,16 @@ No outputs.
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 0.2.0 (2026-12-11)
+* PR [#28](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/28) - Add custom Azure Compute Gallery image support for session host configuration
+
+```
+Add support for custom Azure Compute Gallery images (and managed images) in AVD Session Host Configuration via hostconfig_image_type, hostconfig_custom_image_id, and assign_custom_image_permission, while preserving Marketplace image defaults.
+```
+
 ## 0.1.0 (2026-12-09)
 * PR [#26](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/26) - Allow 10-character AVD host pool short names
 
 ```
 Allow AVD host pool short names up to 10 characters. The effective VM name prefix remains limited to 11 characters.
 ```
-

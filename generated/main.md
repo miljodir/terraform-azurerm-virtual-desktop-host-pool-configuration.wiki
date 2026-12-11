@@ -12,7 +12,7 @@ To use this module in your Terraform, use the below source value.
 
 ```hcl
 module "main" {
-  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.11.0"
+  source = "git@github.com:miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration?ref=1.12.0"
 
   # also any inputs for the module (see below)
 }
@@ -71,6 +71,7 @@ module "main" {
 | [azurerm_role_assignment.fslogix_administrators](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.fslogix_users](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.pool_compute_contributor](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
+| [azurerm_role_assignment.pool_custom_image_reader](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.pool_network_contributor](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_role_assignment.pool_vault_secrets_user](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/role_assignment) | resource |
 | [azurerm_storage_share.fslogix](https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/storage_share) | resource |
@@ -107,6 +108,7 @@ module "main" {
 | <a name="input_applications"></a> [applications](#input\_applications) | Map of applications to assign to the remote application group. Key is the application name, value is a map of properties. See https://registry.terraform.io/providers/hashicorp/azurerm/latest/docs/resources/virtual_desktop_application for more information | `map(map(string))` | `{}` | no |
 | <a name="input_assign_avd_vnet_permission"></a> [assign\_avd\_vnet\_permission](#input\_assign\_avd\_vnet\_permission) | If true, the module will assign the 'Network Contributor' role to the AVD service principal for the vnet. | `bool` | `true` | no |
 | <a name="input_assign_compute_permission"></a> [assign\_compute\_permission](#input\_assign\_compute\_permission) | If true, the module will assign the 'Desktop Virtualization Virtual Machine Contributor' role to the Host Pool managed identity for the specified resource group. | `bool` | `true` | no |
+| <a name="input_assign_custom_image_permission"></a> [assign\_custom\_image\_permission](#input\_assign\_custom\_image\_permission) | If true and hostconfig\_image\_type is Custom, assigns the 'Reader' role to the host pool managed identity on the Azure Compute Gallery (for gallery images) or managed image resource. | `bool` | `true` | no |
 | <a name="input_assign_vault_permission"></a> [assign\_vault\_permission](#input\_assign\_vault\_permission) | If true, the module will assign the 'Key Vault Secrets User' role to the Host Pool managed identity for the specified Key Vault. | `bool` | `true` | no |
 | <a name="input_assign_vnet_permission"></a> [assign\_vnet\_permission](#input\_assign\_vnet\_permission) | If true, the module will assign the 'Network Contributor' role to the host pool managed identity for the vnet. | `bool` | `true` | no |
 | <a name="input_create_app_group"></a> [create\_app\_group](#input\_create\_app\_group) | Whether to create an application group for the host pool | `bool` | `true` | no |
@@ -124,6 +126,7 @@ module "main" {
 | <a name="input_group_type"></a> [group\_type](#input\_group\_type) | What types of application groups to create. Can create dektop, remote app or both | `string` | `"Desktop"` | no |
 | <a name="input_hostconfig_canary_policy"></a> [hostconfig\_canary\_policy](#input\_hostconfig\_canary\_policy) | Whether to provision a canary VM: Always, Auto, or Never. | `string` | `"Never"` | no |
 | <a name="input_hostconfig_custom_configuration_script_url"></a> [hostconfig\_custom\_configuration\_script\_url](#input\_hostconfig\_custom\_configuration\_script\_url) | Publicly reachable HTTPS URL of a custom configuration PowerShell script. Use immutable, secret-free content. Null omits the property. | `string` | `null` | no |
+| <a name="input_hostconfig_custom_image_id"></a> [hostconfig\_custom\_image\_id](#input\_hostconfig\_custom\_image\_id) | Resource ID of an Azure Compute Gallery image version (recommended), gallery image definition, or managed image when hostconfig\_image\_type is Custom. Must be null when hostconfig\_image\_type is Marketplace. | `string` | `null` | no |
 | <a name="input_hostconfig_delete_original_vm"></a> [hostconfig\_delete\_original\_vm](#input\_hostconfig\_delete\_original\_vm) | Delete original VMs during session host updates. Set false to retain deallocated originals; this does not protect resources from Terraform destroy. | `bool` | `true` | no |
 | <a name="input_hostconfig_disk_type"></a> [hostconfig\_disk\_type](#input\_hostconfig\_disk\_type) | The type of disk to use for the virtual machines in the host pool. | `string` | `"StandardSSD_LRS"` | no |
 | <a name="input_hostconfig_failed_session_host_cleanup_policy"></a> [hostconfig\_failed\_session\_host\_cleanup\_policy](#input\_hostconfig\_failed\_session\_host\_cleanup\_policy) | Cleanup policy for failed session host provisioning: KeepAll, KeepNone, or KeepOne. | `string` | `"KeepOne"` | no |
@@ -131,6 +134,7 @@ module "main" {
 | <a name="input_hostconfig_image_publisher"></a> [hostconfig\_image\_publisher](#input\_hostconfig\_image\_publisher) | The publisher of the image to use for the virtual machines in the host pool. | `string` | `"MicrosoftWindowsDesktop"` | no |
 | <a name="input_hostconfig_image_publisher_location"></a> [hostconfig\_image\_publisher\_location](#input\_hostconfig\_image\_publisher\_location) | The location of the image publisher to use for the virtual machines in the host pool. NOTE: Must be in CamelCase | `string` | `"NorwayEast"` | no |
 | <a name="input_hostconfig_image_sku"></a> [hostconfig\_image\_sku](#input\_hostconfig\_image\_sku) | The SKU of the image to use for the virtual machines in the host pool. | `string` | `"avd-latest"` | no |
+| <a name="input_hostconfig_image_type"></a> [hostconfig\_image\_type](#input\_hostconfig\_image\_type) | The type of image to use for session hosts: Marketplace or Custom. | `string` | `"Marketplace"` | no |
 | <a name="input_hostconfig_image_version"></a> [hostconfig\_image\_version](#input\_hostconfig\_image\_version) | The version of the image to use for the virtual machines in the host pool. | `string` | `"latest"` | no |
 | <a name="input_hostconfig_instance_count"></a> [hostconfig\_instance\_count](#input\_hostconfig\_instance\_count) | The number of instances to create for the virtual machines in the host pool. | `number` | `1` | no |
 | <a name="input_hostconfig_logoff_delay_minutes"></a> [hostconfig\_logoff\_delay\_minutes](#input\_hostconfig\_logoff\_delay\_minutes) | Grace period before signing users out during a session host update, from 0 to 60 minutes. | `number` | `10` | no |
@@ -185,6 +189,13 @@ module "main" {
 
 # Changelog
 <!-- CHANGELOG MARKER -->
+## 1.12.0 (2026-12-11)
+* PR [#28](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/28) - Add custom Azure Compute Gallery image support for session host configuration
+
+```
+Add support for custom Azure Compute Gallery images (and managed images) in AVD Session Host Configuration via hostconfig_image_type, hostconfig_custom_image_id, and assign_custom_image_permission, while preserving Marketplace image defaults.
+```
+
 ## 1.11.0 (2026-12-09)
 * PR [#26](https://github.com/miljodir/terraform-azurerm-virtual-desktop-host-pool-configuration/pull/26) - Allow 10-character AVD host pool short names
 
